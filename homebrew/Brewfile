@@ -1,7 +1,10 @@
 
 # Theo's almost all macOS packages
 # - Packages that are commented out are... well, no longer used
-# - For maximum declarative-ness, use `TODO`
+# - For maximum declarative-ness, use:
+#   - brew bundle --file=~/dotfiles/homebrew/Brewfile
+#   - brew bundle check --file=~/dotfiles/homebrew/Brewfile
+#   - brew bundle cleanup --file=~/dotfiles/homebrew/Brewfile
 
 ##### Formulae #####
 
