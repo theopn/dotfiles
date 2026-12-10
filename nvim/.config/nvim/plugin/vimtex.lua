@@ -1,28 +1,18 @@
-vim.api.nvim_create_autocmd("FileType",
-  {
-    pattern = { "plaintex", "tex" },
-    once = true,
+-- Settings come before vimtex loads
+vim.g.vimtex_view_method = "skim"     --> macOS
+-- vim.g.vimtex_view_method = "zathura" --> Linux
 
-    callback = function()
-      vim.pack.add({
-        "https://github.com/lervag/vimtex",
-      })
+-- Add -shell-escape when external tools are needed
+-- (e.g. minted, which requires pygmentize)
+vim.g.vimtex_compiler_latexmk = {
+  options = {
+    "-shell-escape",
+    "-verbose",
+    "-file-line-error",
+    "-synctex=1",
+    "-interaction=nonstopmode",
+  },
+}
 
-      vim.g.tex_flavor = "latex"
-      vim.g.vimtex_view_method = "skim" --> macOS
-      -- vim.g.vimtex_view_method = "zathura" --> Linux
-
-      -- Add --shell-escape flag when external tools are required
-      -- e.g., minted package requiring `pygmentize`
-      vim.g.vimtex_compiler_latexmk = {
-        options = {
-          "-shell-escape",
-          "-verbose",
-          "-file-line-error",
-          "-synctex=1",
-          "-interaction=nonstopmode"
-        },
-      }
-    end
-  }
-)
+-- Vimtex does not like filetype autocmd (lazyloading)
+vim.pack.add({ "https://github.com/lervag/vimtex" })
