@@ -35,6 +35,9 @@ function updater -d "Using fzf to pick and run update commands"
       case 'Vim: Plug'
         vim +PlugUpdate
       case 'Homebrew: Update'
+        if not mount | grep -q " /Volumes/theo-p310-apps "
+          echo "theo-p310-apps not mounted, aborting"; return 1
+        end
         brew update && brew upgrade
         and echo '[Updater] Brew update && upgrade successful'
         or echo '[Updater] Brew update && upgrade failed'
