@@ -1,20 +1,19 @@
 # Come on Apple
 .DS_Store
 
-# Come on JetBrains
+# Come on JetBrains / Java
 .idea/
-*.xml
 *.iml
 *.class
 
 # Sad Emacs user noise
-./auto/*
+/auto/
 *~
 
 # Sad web dev noise
 npm-debug.log
 
-# Tex compiling related
+# TeX related
 *.aux
 *.lof
 *.log
@@ -30,7 +29,7 @@ npm-debug.log
 *fdb_latexmk
 *.synctex.gz
 latex.out/
-_minted/
+_minted*/
 
 # Bibtex
 *.bbl
@@ -39,4 +38,3 @@ _minted/
 *-blx.aux
 *-blx.bib
 *.run.xml
-

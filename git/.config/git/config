@@ -4,20 +4,21 @@
 #	email = 63016528+theopn@users.noreply.github.com
 #	email = 11766464-theopn@users.noreply.gitlab.com
 [core]
-	excludesfile = ~/.gitignore_global
-	editor = nvim
-	pager = nvim -R +'set nomodifiable noswapfile nocursorcolumn nonumber norelativenumber scrolloff=999' +'set ft=git' -
+	editor = vim
+	pager = vim -R -n +'let g:diff_translations=0' +'set nomodified nomodifiable nocursorcolumn nonumber norelativenumber scrolloff=999 synmaxcol=300 nospell' +'set ft=git' -
 	autocrlf = input
 [color]
+	# stops Vim from rendering ANSI escape codes
 	pager = false
 [fetch]
-	# Delete outdated branch during fetch
+	# Delete outdated branches during fetch
 	prune = true
 [init]
 	defaultBranch = main
 [status]
 	short = true
 [http]
+	# Raise the buffer for large pushes over HTTPS
 	postBuffer = 157286400
 [submodule]
 	recurse = true
