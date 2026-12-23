@@ -85,7 +85,66 @@ end
 
 vim.keymap.set({ "i", "s" }, "<Tab>", tab_complete, { expr = true, silent = true, remap = false })
 vim.keymap.set({ "i", "s" }, "<S-Tab>", s_tab_complete, { expr = true, silent = true, remap = false })
--- nvim-autopairs overrides <CR> for some reason, so warp this in schedule
+-- nvim-autopairs overrides <CR> for some reason, so wrap this in schedule
 vim.schedule(function()
   vim.keymap.set({ "i", "s" }, "<CR>", cr_complete, { expr = true, silent = true, remap = false })
 end)
+
+
+-- Snippet
+
+-- heavily inspired by :h complete-functions
+_G.snippet_completefunc = function(findstart, base)
+  if findstart == 1 then -- Locate the start of the word.
+    local line = vim.fn.getline(".")
+    local start = vim.fn.col(".") - 1
+    while start > 0 and line:sub(start, start):match("[%w_%-]") do --> match all alphaneumeric + _ and -
+      start = start - 1
+    end
+    return start
+  else -- Find snippets matching with "base".
+    -- Source nvim-snippets
+    local ok, snippets_mod = pcall(require, "snippets")
+    if not ok then return {} end
+
+    snippets_mod.load_snippets_for_ft(vim.bo.filetype)
+    local ft_snippets = snippets_mod.get_loaded_snippets()
+    local matches = {}
+    for _, snip in pairs(ft_snippets) do
+      local prefixes = type(snip.prefix) == "table" and snip.prefix or { snip.prefix }
+      for _, prefix in ipairs(prefixes) do
+        if base == "" or vim.startswith(prefix, base) then
+          table.insert(matches, { word = prefix, kind = "Snippet", menu = "[Snip]", dup = 1 })
+        end
+      end
+    end
+    return matches
+  end
+end
+vim.opt.complete:append("Fv:lua.snippet_completefunc")
+
+-- autocmd to check if the completed item is snippet, and if so, call built-in snippet engine
+vim.api.nvim_create_autocmd("CompleteDone", {
+  callback = function()
+    local item = vim.v.completed_item
+    if not item or item.kind ~= "Snippet" then return end
+
+    local ok, snippets_mod = pcall(require, "snippets")
+    if not ok then return end
+
+    snippets_mod.load_snippets_for_ft(vim.bo.filetype)
+    local ft_snippets = snippets_mod.get_loaded_snippets()
+    for _, snip in pairs(ft_snippets) do
+      local prefixes = type(snip.prefix) == "table" and snip.prefix or { snip.prefix }
+      if vim.tbl_contains(prefixes, item.word) then
+        local body = type(snip.body) == "table" and table.concat(snip.body, "\n") or snip.body
+        local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+        local start_col = col - #item.word
+        vim.api.nvim_buf_set_text(0, row - 1, start_col, row - 1, col, {})
+        vim.api.nvim_win_set_cursor(0, { row, start_col })
+        vim.snippet.expand(body)
+        break
+      end
+    end
+  end,
+})
