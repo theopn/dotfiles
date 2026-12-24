@@ -37,6 +37,13 @@ alias v=nvim
 # --git and --total-size are also useful, but omitted for performance
 alias l='eza --color=auto --icons=auto  --long --all --header --time-style=long-iso'
 
+# ZSH is my login shell, I don't want anything blocking.
+# So my preferred workflow is:
+# 1. machine boots up to TTY
+# 2. I manually invoke this alias
+# 3. Launch my window manager
+# 4. Subsequent processes (e.g., terminal running Fish) inherits opened keychain
+alias keychain_load="eval $(keychain --eval id_ed25519 id_rsa)";
 
 ##### Functions #####
 mkcd() { mkdir -p $1; cd $1 }
