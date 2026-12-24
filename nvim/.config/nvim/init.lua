@@ -26,18 +26,9 @@ end
 require("vim._core.ui2").enable({})
 
 -- Core modules
-require("theovim.opt")
-require("theovim.keymaps")
-require("theovim.commands")
-require("theovim.autocmds")
-require("theovim.lsp")
-
-
--- Custom UI modules: load them after vim.pack finishes loading plugins
-vim.schedule(function()
-  require("ui.tabline").setup()
-  require("ui.statusline").setup()
-  require("ui.winbar").setup()
-  require("ui.pomodoro").setup()
-end)
+require("opt")
+require("keymaps")
+require("commands")
+require("autocmds")
+require("lsp")
 
