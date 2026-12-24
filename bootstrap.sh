@@ -12,11 +12,6 @@ stow --no-folding fish
 stow git
 
 stow --no-folding kitty
-if type kitten > /dev/null; then
-  kitten themes --dump-theme nordfox >> ~/.config/kitty/current-theme.conf
-else
-  echo "Install Kitty and re-run the kitten themes command!"
-fi
 
 stow lf
 stow nvim
