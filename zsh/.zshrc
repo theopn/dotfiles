@@ -43,7 +43,7 @@ alias l='eza --color=auto --icons=auto  --long --all --header --time-style=long-
 # 2. I manually invoke this alias
 # 3. Launch my window manager
 # 4. Subsequent processes (e.g., terminal running Fish) inherits opened keychain
-alias keychain_load="eval $(keychain --eval id_ed25519 id_rsa)";
+alias keychain_load='eval "$(keychain --eval id_ed25519 id_rsa)"';
 
 ##### Functions #####
 mkcd() { mkdir -p $1; cd $1 }
@@ -80,9 +80,9 @@ PROMPT='${_vi_mode} | %(5~|%-1~/.../%3~|%4~) %# '
 if (( $+commands[fd] )); then
   export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude ".git"'
 fi
-export FZF_DEFAULT_OPTS='--layout=reverse --cycle --height=50% --margin=5% --border=double'
 
 if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_OPTS='--layout=reverse --cycle --height=50% --margin=5% --border=double'
   source <(fzf --zsh)
 fi
 
