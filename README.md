@@ -1,17 +1,12 @@
 # Theo's dotfiles
 
-> [!NOTE]
-> I've recently moved to Nix (NixOS, nix-darwin, home-manager, and Nixvim) and ported my configs over to my [Nix conf repository](https://github.com/theopn/nix-conf).
->
-> I will still continue to sync major updates back to this repository!
-
 | ![macos-sc](./assets/macos-sc.jpg) |
 |:--:|
 | `lightsaber` (old M1 Macbook Air, Aerospace) |
 | ![nixos-sc](https://raw.githubusercontent.com/theopn/haunted-tiles/refs/heads/main/assets/niri-sc.png) |
 | `wittgenstein` (Framework 13, NixOS running Niri) |
 
-These are dotfiles for my Linux and macOS systems.
+These are dotfiles for my Linux (NixOS, btw) and macOS systems.
 The tools in this repository are primarily open-source utilities for development.
 
 > [!IMPORTANT]
@@ -19,16 +14,16 @@ The tools in this repository are primarily open-source utilities for development
 
 ## Installation
 
-### Generating SSH Key for GitHub Authentication
+> [!NOTE]
+> Reference [my NixOS configuration repository](https://github.com/theopn/nix-conf) for my Linux setup.
+> Some people would cringe at mixing home-manager and traditional Dotfiles, but I have my argument.
 
-If you are not me, skip this section and use HTTPS cloning.
+### Generating SSH Key for GitHub Authentication
 
 ```sh
 # Change the hostname
 # macOS:
 HOSTNAME=<my computer>; sudo scutil --set ComputerName "$HOSTNAME" && sudo scutil --set HostName "$HOSTNAME"
-# Linux:
-hostnamectl set-hostname --static <my computer>
 
 ssh-keygen -t ed25519 -C "Theo's ED25519 key @ $(hostname) for GitHub Auth"
 # Followed by RET to accept the default path + passphrase
@@ -63,8 +58,6 @@ cd $HOME/dotfiles
 
 # Install formulae
 brew bundle --file ./homebrew/Brewfile
-# Install Nerd Fonts
-brew install --cask font-fantasque-sans-mono-nerd-font font-proggy-clean-tt-nerd-font
 
 # Deploy dotfiles using Stow
 ./bootstrap.sh
@@ -73,47 +66,12 @@ brew install --cask font-fantasque-sans-mono-nerd-font font-proggy-clean-tt-nerd
 ./misc/macos-settings.sh
 ```
 
-### Cloning & Deploying Dotfiles - Fedora
-
-> [!WARNING]
-> I no longer use Fedora (I use NixOS, btw), so this instruction is not up-to-date.
-> Please reference my [Nix conf repository](https://github.com/theopn/nix-conf) to see how I declaratively install packages & deploy my configuration files.
-
-```sh
-# Install packages
-sudo dnf upgrade
-# TODO: Make a DNF installation script
-sudo dnf install git keychain python3-pip stow vim zsh
-
-cd $HOME
-git clone git@github.com:theopn/dotfiles.git
-cd $HOME/dotfiles
-
-# Move Fedora default bashrc
-mv ~/.bashrc ~/.bashrc-fedora
-
-# Deploy dotfiles using Stow
-./bootstrap.sh
-
-# Install fonts with font-cache
-mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts/
-# TODO: Check that this link is up-to-date before you proceed
-wget -O tmp.zip https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FantasqueSansMono.zip
-unzip tmp.zip && rm tmp.zip
-# -v: verbose
-# -f: force generation
-# -r: erase existing cache
-fc-cache -vfr
-cd -
-```
-
 ### Post-installation
 
 Now is a good time to reopen the terminal.
 
 ```sh
-# Neovim Treesitter and LSP servers
-nvim -c "TSInstall bash c cpp fish html java javascript latex lua luadoc markdown markdown_inline python sql vim vimdoc"
+# Neovim LSP servers
 nvim -c "MasonInstall bash-language-server clangd lua-language-server python-lsp-server texlab"
 
 # Generate and copy public SSH key to my school's remote server
@@ -132,14 +90,6 @@ Host data
 BYE
 ```
 
-Linux systems: install Sway and/or Niri and follow the instructions in the [Haunted Tiles repository](https://github.com/theopn/haunted-tiles).
-
-All config files are 99% cross-platform, but following files require manual intervention if they are deployed in a Linux system:
-
-- `./kitty/.config/kitty/kitty.conf`: change Fish path in `shell` to `/usr/bin/fish`
-- `./nvim/.config/nvim/lua/plugins/vimtex.lua`: change `vim.g.vimtex_view_method` to `"zathura"`
-- `./wezterm/.config/wezterm/wezterm.lua`: change the `fish_path` variable to `/usr/bin/fish`
-
 -----
 
 ## Utilities
@@ -147,26 +97,26 @@ All config files are 99% cross-platform, but following files require manual inte
 ### Shells
 
 - Bash: Basic configuration for my school SSH server
-- ZSH: My login shell (features: Vim mode, handmade prompt with Git info, basic `trash` command mimicking `trash-cli`, and a minimal plugin manager for [zsh-autocompletion](https://github.com/marlonrichert/zsh-autocomplete))
-- **Fish**: Main interactive shell (features: all features from ZSH, more performant auto-completion, and cute greeting function featuring ASCII art of my cat Oliver)
-
-I am also a big fan of `eza` (try `l` alias) and `zoxide` (try `c` and `ci`).
+- ZSH: My login shell
+- **Fish**: Main interactive shell
+- Starship: prompt engine for ZSH and Fish
+- I am also a big fan of `eza` (try `l` alias) and `zoxide` (try `c` and `ci`).
 
 ### Terminal emulators and multiplexers
 
-- **Wezterm**: My favorite terminal emulator. See [my YouTube video](https://youtu.be/I3ipo8NxsjY) :) (note that bindings have since been updated to match tmux)
-    - Leader: `Ctrl + a`
-    - General: `[` (copy mode), `:` (command palette) `s` (workspace picker)
-    - Tabs (windows in Tmux): `c` (new), `p/n` (prev/next), `1-9` (go to index), `,` (rename), `.` (`move_tab` mode), `w` (picker)
-    - Panes: `%/"` (split vertically/horizontally), `hjkl` (navigate), `SPC` (zoom), `x` (close), `!` (break to tab), `r` (`resize_pane` mode via `<>-+`)
-    - Run `wezterm show-keys --lua` for the full list of bindings.
-- Kitty: My secondary terminal, though its speed and Neovim scrollback pager are slowly winning me over
+- **Kitty**: My main terminal emulator
   - Leader: `Ctrl + a`
   - Scrollback: `[` (open history in Neovim), `]` (last command output)
   - Windows (panes in Tmux): `enter` (new), `x` (close), `h/j/p` (prev), `k/l/n` (next), `H/J/P` (swap prev), `K/L/N` (swap next), `T` (make master), `r` (resize), `q/Q` (show numbers / show numbers to swap)
   - Tabs (windows in Tmux): `c` (new), `,` (set title), `1-9` (go to index)
   - Layouts: `o/O` (cycle / reverse cycle layouts), `z` (toggle stack/fullscreen)
   - Reference the config file for more details.
+- Wezterm: My secondary terminal. Watch me [building the configuration](https://youtu.be/I3ipo8NxsjY) :)
+    - Leader: `Ctrl + a`
+    - General: `[` (copy mode), `:` (command palette) `s` (workspace picker)
+    - Tabs (windows in Tmux): `c` (new), `p/n` (prev/next), `1-9` (go to index), `,` (rename), `.` (`move_tab` mode), `w` (picker)
+    - Panes: `%/"` (split vertically/horizontally), `hjkl` (navigate), `SPC` (zoom), `x` (close), `!` (break to tab), `r` (`resize_pane` mode via `<>-+`)
+    - Run `wezterm show-keys --lua` for the full list of bindings.
 - Tmux: mostly for remote environments
   - Prefix: `Ctrl + a` (use `PFX + C-a` to send literal `C-a`)
   - General: `C-r` (reload config), `C-s` (send pane to window)
@@ -180,7 +130,7 @@ I am also a big fan of `eza` (try `l` alias) and `zoxide` (try `c` and `ci`).
 - **Neovim**: My life-long software engineering project. Read [`:h theovim`](./nvim/.config/nvim/doc/theovim.txt), for the ~~700~~ 1080-line help documentation I wrote on my config and Vim tips I have accumulated over the years
     - Read [Neovim related posts](https://theopark.me/tags/neovim/) in my blog!
 - Neovide: Neovim GUI frontend with pretty animations
-- Vim: a simple config with no plugins, serving as the fallback editor when Neovim fails (which never happened before).
+- Vim: a simple config with no plugins, serving as the fallback editor when Neovim fails (yet to happen).
     Features:
     - [40-line Vimscript bufferline](https://theopark.me/blog/2023-03-17-vimscript-bufferline/)
     - ["Bufferpanel"](https://theopark.me/blog/2025-06-01-tabpanel/)
@@ -201,16 +151,7 @@ I am also a big fan of `eza` (try `l` alias) and `zoxide` (try `c` and `ci`).
 
 ## macOS
 
-### macOS Tiling WM Setup
-
-> [!NOTE]
-> I no longer use Sketchybar, but the config works just fine.
-> Please reference the [archive readme](./archive/README.md) for more information.
-
-My Aerospace configuration mostly default config.
-
-> [!NOTE]
-> `MOD + d` is a temporary [workaround](https://github.com/nikitabobko/AeroSpace/discussions/1371) for window picking.
+### Aerospace
 
 - Modifier : `alt/opt/⌥`
 - General: `Enter` (open Wezterm), `d` (terminal window picker)
@@ -224,18 +165,7 @@ My Aerospace configuration mostly default config.
 See [`./homebrew/Brewfile`](./homebrew/Brewfile) for the list of packages on my macOS systems.
 
 
-### macOS Settings
-
-`./misc/macos-settings.sh` includes some macOS settings like adding a Dock spacer, show hidden files in Finder, changing screenshot format and location, etc.
-
-## Archive
-
-> [!WARNING]
-> Configuration files in the archive directory are no longer maintained
-
-See the [list of archived configurations](./archive/README.md).
-
-## Inspirations and Shameless Plug
+## Reference
 
 - Font(s): I use [Comic Code](https://tosche.net/fonts/comic-code) (yes, [I paid $30 for the monospaced Comic Sans](http://theopark.me/blog/2025-12-27-comic-code/)), [Fantasque Sans](https://github.com/belluzj/fantasque-sans), and [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts); all [Nerd Font](https://www.nerdfonts.com/) patched
 - macOS wallpaper: "Firewatch 2" in [nordic-wallpapers](https://github.com/linuxdotexe/nordic-wallpapers)
