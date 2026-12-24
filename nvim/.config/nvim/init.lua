@@ -32,3 +32,8 @@ require("commands")
 require("autocmds")
 require("lsp")
 
+vim.schedule(function()
+  require("tabline").setup()
+  require("winbar").setup()
+end)
+
