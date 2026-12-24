@@ -21,6 +21,7 @@ fi
 stow lf
 stow nvim
 stow neovide
+stow starship
 stow tmux
 stow --no-folding vim
 stow wezterm
