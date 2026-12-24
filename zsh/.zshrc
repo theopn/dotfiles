@@ -53,6 +53,22 @@ tarmake() { tar -czvf ${1}.tar.gz $1 }
 tarunmake() { tar -zxvf $1 }
 
 
+##### Fallback prompt in TTY #####
+# it always resets to insert mode
+typeset -g _vi_mode=I
+function zle-keymap-select zle-line-init {
+  case $KEYMAP in
+    vicmd) _vi_mode=N ;;
+    *)     _vi_mode=I ;;
+  esac
+  zle reset-prompt
+}
+zle -N zle-keymap-select
+zle -N zle-line-init
+
+setopt prompt_subst
+PROMPT='${_vi_mode} | %(5~|%-1~/.../%3~|%4~) %# '
+
 ##### External Tools #####
 if (( $+commands[fd] )); then
   export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude ".git"'
@@ -65,5 +81,9 @@ fi
 
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh --cmd c)"
+fi
+
+if (( $+commands[starship] )) && [[ "$TERM" != "dumb" && "$TERM" != "linux" ]]; then
+  eval "$(starship init zsh)"
 fi
 
