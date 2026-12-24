@@ -1,7 +1,6 @@
 vim.pack.add({
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/rebelot/kanagawa.nvim",
-  "https://github.com/navarasu/onedark.nvim",
   "https://github.com/EdenEast/nightfox.nvim",
 })
 
@@ -23,12 +22,6 @@ require("kanagawa").setup({
   transparent = vim.g.have_transparent_bg,
 })
 -- vim.cmd.colorscheme("kanagawa-lotus")
-
-require("onedark").setup({
-  style = "cool",
-  transparent = vim.g.have_transparent_bg,
-})
---vim.cmd.colorscheme("onedark")
 
 require("nightfox").setup({
   options = {

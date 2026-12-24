@@ -14,7 +14,21 @@
 Tabline = {}
 
 -- md-alpha
-local logo = vim.g.have_nerd_font and " Theo " or " <Theovim> "
+local logo = " Theo "
+local window_icon = ""
+local sep_spike = ""
+local sep_round_l = ""
+local sep_round_r = ""
+local close_btn = ""
+
+if not vim.g.have_nerd_font then
+  logo = " <Theovim> "
+  window_icon = "WINS:"
+  sep_spike = ""
+  sep_round_l = ""
+  sep_round_r = ""
+  close_btn = "X"
+end
 
 
 ---Given a list of |window-ID|, filters out abnormal (i.e., float) windows.
@@ -38,32 +52,10 @@ local function filterFloatWins(winids)
 end
 
 
----Given a list of buffer numbers (e.g., return value of |tabpagebuflist()|),
----filters out duplicates AND unlisted buffers.
----Example:
----
----```lua
----local currTabListedBuf = filterUnlistedBuffers(vim.fn.tabpagebuflist())
----````
----@param bufnums table List of buffer numbers
----@return table listed List of listed buffers
-local function filterUnlistedBuffers(bufnums)
-  local listed = {}
-  local hash = {}
-  for _, buf in pairs(bufnums) do
-    if vim.fn.buflisted(buf) == 1 and (not hash[buf]) then
-      listed[#listed + 1] = buf
-      hash[buf] = true
-    end
-  end
-  return listed
-end
-
-
 ---Format a string for Vim tabline based on tabs and buffers on the current tab
 ---@return string s Formatted string to be used as a Vim tabline
 Tabline.build = function()
-  local s = "%#TabLineFill#" .. logo
+  local s = "%#MiniTablineCurrent#" .. logo .. "%#MiniTablineCurrentSep#" .. sep_spike
   s = s .. "%<" --> Truncation starts after the logo
 
   -- ========== Left ==========
@@ -79,28 +71,30 @@ Tabline.build = function()
     local winids = filterFloatWins(vim.api.nvim_tabpage_list_wins(tabID))
 
     -- Basic setup
-    s = s .. ((tabID == currTabID) and "%#TabLineSel#" or "%#TabLine#") --> diff hl for active and inactive tabs
-    s = s .. " "                                                        --> Left margin/separator
-    s = s .. "%" .. tabNum .. "T"                                       --> make tab clickable (%nT)
-    s = s .. tabNum .. " "                                              --> Tab index
 
-    -- Add a number of windows in the tab, if applicable
+    -- hl for active and inactive tab
+    local hl = (tabID == currTabID) and "TabLineSel" or "TabLine"
+    local edge_hl = "%#" .. hl .. "Sep#" --> highlight group for separator glyphs
+
+    s = s .. "%" .. tabNum .. "T"        --> make tab clickable (%nT)
+    s = s .. edge_hl .. sep_round_l      --> separator
+
+    s = s .. "%#" .. hl .. "#"
+    s = s .. tabNum .. " " --> Tab index
+
+    -- Add a number of windows in the tab, if more than one windows
     if #winids > 1 then
-      if vim.g.have_nerd_font then
-        s = s .. "[ " .. (#winids) .. "]"
-      else
-        s = s .. "[" .. (#winids) .. " WINS]"
-      end
+      s = s .. "[" .. window_icon .. (#winids) .. "]"
     end
 
     -- Make close button clickable ("%nX", %999X closes the current tab)
     s = s .. "%" .. tabNum .. "X"
-    s = s .. (vim.g.have_nerd_font and "" or "X")
+    s = s .. close_btn
 
     -- Add a reset button (%T)
     s = s .. "%T"
     -- Add a BG highlight and left spacing
-    s = s .. " %#TabLineFill# "
+    s = s .. edge_hl .. sep_round_r .. " %#TabLineFill#"
   end
 
   -- ========== Middle ==========
@@ -109,47 +103,29 @@ Tabline.build = function()
   s = s .. "%="            --> spacer
   s = s .. "%#TabLineSel#" --> highlight
 
-  -- ========== Right ==========
-  -- List of LISTED buffers in the current tab
-  -- ===========================
-  --[[ Commented as Winbar already contains this information
-  local bufnums = filterUnlistedBuffers(vim.fn.tabpagebuflist(vim.api.nvim_tabpage_get_number(currTabID)))
-  for _, bufnum in pairs(bufnums) do
-    local bufname = vim.fn.fnamemodify(vim.fn.bufname(bufnum), ":t")
-
-    -- Give a name to an empty buffer
-    if bufname == "" then
-      bufname = "[No Name:" .. bufnum .. "]"
-    end
-
-    -- Limit bufname to n character + 3 (accounting for "..." to be appended)
-    local bufnameLimits = 18
-    if string.len(bufname) > bufnameLimits + 3 then
-      bufname = string.sub(bufname, 1, bufnameLimits) .. "..."
-    end
-
-    -- Add a flag to a modified buffer
-    if vim.fn.getbufvar(bufnum, "&modified") == 1 then
-      bufname = bufname .. "[+]"
-    end
-
-    -- Determine highlight to use
-    local hl = "%#TabLine#"
-    if vim.fn.bufnr() == bufnum then
-      hl = "%#TabLineSel#"
-    end
-
-    -- Append formatted bufname
-    s = s .. hl .. " " .. bufname .. " "
-  end
-  --]]
-
   return s
 end
 
 
 -- Set tabline. The Lua function called must be globally accessible
 Tabline.setup = function()
+  -- Create highlight groups "<insert name>Sep" that fills the gap in separator glyphs
+  local augroup = vim.api.nvim_create_augroup("TheovimTabline", { clear = true })
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = augroup,
+    callback = function()
+      -- fg = background of the group (so that the glyph looks like it's an extension oof the BG)
+      -- bg = rest of the tabline color to give an empty space (tabby.nvim calls it "fill")
+      local get = vim.api.nvim_get_hl
+      local bg = get(0, { name = "TabLineFill", link = false }).bg
+      for _, name in ipairs({ "MiniTablineCurrent", "TabLineSel", "TabLine" }) do
+        local fg = get(0, { name = name, link = false }).bg
+        vim.api.nvim_set_hl(0, name .. "Sep", { fg = fg, bg = bg })
+      end
+    end,
+  })
+  vim.api.nvim_exec_autocmds("ColorScheme", { group = augroup }) --> run once in the init
+
   vim.go.tabline = "%!v:lua.Tabline.build()"
 end
 
