@@ -28,40 +28,28 @@
       "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
       "src": "https://github.com/rebelot/kanagawa.nvim"
     },
-    "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
-      "src": "https://github.com/folke/lazydev.nvim"
-    },
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
+      "rev": "405e0ae1be9bde09a0678be6957ac5abaa37fdde",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nightfox.nvim": {
       "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
       "src": "https://github.com/EdenEast/nightfox.nvim"
     },
-    "nvim-autopairs": {
-      "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
-      "src": "https://github.com/windwp/nvim-autopairs"
-    },
     "nvim-colorizer.lua": {
       "rev": "72a05f62c52241bc7441c820eb53946f92b2e6a4",
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "7a253809d86cb404ca0d9047882fef8f5254350e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
-    "nvim-snippets": {
-      "rev": "56b4052f71220144689caaa2e5b66222ba5661eb",
-      "src": "https://github.com/garymjr/nvim-snippets"
-    },
     "nvim-treesitter": {
-      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
+      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-web-devicons": {
@@ -72,10 +60,6 @@
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
     },
-    "onedark.nvim": {
-      "rev": "b011f0eb58f2ffb2d84dc10017e28f3adf6db5a3",
-      "src": "https://github.com/navarasu/onedark.nvim"
-    },
     "orgmode": {
       "rev": "65eed3046dd599f20392bc8b1ec87e98f2eb492c",
       "src": "https://github.com/nvim-orgmode/orgmode"
@@ -83,14 +67,6 @@
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
-    "render-markdown.nvim": {
-      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
-      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
-    },
-    "tabby.nvim": {
-      "rev": "3c130e1fcb598ce39a9c292847e32d7c3987cf11",
-      "src": "https://github.com/nanozuki/tabby.nvim"
     },
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
@@ -101,12 +77,8 @@
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "vimtex": {
-      "rev": "daf575db25140aea53506dd4df4bb184d267f509",
+      "rev": "c89139506868a121ef86757b3087970a0af4fa8c",
       "src": "https://github.com/lervag/vimtex"
-    },
-    "which-key.nvim": {
-      "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
-      "src": "https://github.com/folke/which-key.nvim"
     },
     "yanky.nvim": {
       "rev": "edcbe0f6d693b9e7860626094f886a2d79cfe63b",
