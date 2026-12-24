@@ -92,32 +92,4 @@ vim.keymap.set("n", "<leader>d-", function()
   })
 end, { desc = "Select & Search Parent([-]) [D]irectories" })
 
-vim.keymap.set("n", "<leader>di", function()
-  vim.ui.input({
-    prompt = "Enter a directory: ",
-    completion = "dir",
-  }, function(input)
-    if input then
-      local dir = vim.fs.normalize(input)
-      local stat = vim.uv.fs_stat(dir)
-      if stat and stat.type == "directory" then
-        fzf.files({ cwd = dir })
-      else
-        print("Invalid directory!")
-      end
-    end
-  end)
-end, { desc = "Search the [D]irectory of your [I]nput" })
-
-vim.keymap.set("n", "<leader>dc", function()
-  fzf.fzf_exec("fd --hidden --type d", {
-    prompt = "Directories> ",
-    actions = {
-      ["default"] = function(selected)
-        vim.cmd("cd " .. selected[1])
-      end,
-    }
-  })
-end, { desc = "Search and [C]hange CW[D]" })
-
 fzf.register_ui_select() --> register fzf-lua as the UI interface for vim.ui.select
