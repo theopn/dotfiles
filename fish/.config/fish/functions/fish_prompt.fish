@@ -1,4 +1,7 @@
 function fish_prompt -d "Theo's Vim statusline esque Fish prompt"
+  # has to be on the top before execution of any other command
+  set -l __last_command_exit_status $status
+
   # Nordfox
   set -l bg0 232831
   set -l bg2 39404F
@@ -42,10 +45,17 @@ function fish_prompt -d "Theo's Vim statusline esque Fish prompt"
   set -l cwd (set_color --bold $fg2 --background $bg0) (prompt_pwd)
 
   # Prompt
-  set -l prompt (set_color $fg3) '$'
-  if fish_is_root_user
-    set prompt (set_color --bold $red) '#'
+  set -l exit_status_color (set_color --bold $green)
+  if test $__last_command_exit_status != 0
+    set exit_status_color (set_color --bold $red)
   end
+  set -l exit_stat $exit_status_color $__last_command_exit_status
+
+  set -l prompt $exit_status_color '$'
+  if fish_is_root_user
+    set prompt $exit_status_color '#'
+  end
+
 
   # Git info
   # Hard code repositories with stupidly large amount of data
