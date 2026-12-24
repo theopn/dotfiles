@@ -34,11 +34,6 @@ if type -q zoxide
 end
 
 
-# starship
-if type -q starship
-  starship init fish | source
-end
-
 
 # Fish does offer "universal" variables,
 # which is essentially a global, exported variable that is written to
@@ -60,7 +55,6 @@ set -q XDG_DATA_HOME    ||  set -gx XDG_DATA_HOME    "$HOME/.local/share"
 set -q XDG_STATE_HOME   ||  set -gx XDG_STATE_HOME   "$HOME/.local/state"
 
 set -gx THEOSHELL_TRASH_DIR "$XDG_DATA_HOME/theoshell/trash"
-set -gx THEOSHELL_CDF_DIR "$XDG_DATA_HOME/theoshell/cd-fav.txt"
 
 fish_add_path ~/.local/bin
 
