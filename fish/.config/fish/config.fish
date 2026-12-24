@@ -34,6 +34,11 @@ if type -q zoxide
 end
 
 
+# starship
+if type -q starship
+  starship init fish | source
+end
+
 
 # Fish does offer "universal" variables,
 # which is essentially a global, exported variable that is written to
