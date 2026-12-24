@@ -24,21 +24,18 @@ require("nvim-treesitter").setup()
 -- Find the name of parsers with:
 --  := require("nvim-treesitter").get_available()
 -- (LaTeX clashes with Vimtex)
-local languages = { "bash",
-  "c",
-  "cpp",
-  "fish",
-  "html",
-  "java",
-  "javascript",
-  "lua",
-  "markdown",
-  "markdown_inline",
-  "python",
-  "sql",
-  "vimscript",
-  "vimdoc",
+local languages = {
+  "bash", "fish",
+  "c", "cpp",
+  "java", "javascript",
+  "lua", "vim", "vimdoc",
+  "nix", "make",
+  "markdown", "markdown_inline",
+  "python", "sql",
+  "regex", "json", "toml", "xml", "yaml",
 }
+
+require("nvim-treesitter").install(languages)
 
 local filetypes = {}
 for _, lang in ipairs(languages) do
@@ -50,10 +47,11 @@ end
 vim.api.nvim_create_autocmd("FileType", {
   pattern = filetypes,
   callback = function()
-    vim.treesitter.start()
+    -- skip if parser is not installed yet
+    if not pcall(vim.treesitter.start) then return end
     vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
     vim.wo[0][0].foldmethod = "expr"
     -- Indentation is Experimental
-    -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end,
 })
