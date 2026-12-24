@@ -6,7 +6,7 @@
 #`Yooo' `YooP' 8    8 `Yooo' 8   8  `YP'
 
 export EDITOR=nvim
-export MANPAGER='nvim +Man!'
+export MANPAGER="nvim +Man! +'set nocursorcolumn scrolloff=999'"
 export LESSHISTFILE=-
 
 export HISTFILE=~/.zsh_history
@@ -16,7 +16,7 @@ export SAVEHIST=10000
 export XDG_CACHE_HOME=${XDG_CACHE_HOME:="$HOME/.cache"}
 export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:="$HOME/.config"}
 export XDG_DATA_HOME=${XDG_DATA_HOME:="$HOME/.local/share"}
-export XDG_STATE_HOME=${XDG_DATA_HOME:="$HOME/.local/state"}
+export XDG_STATE_HOME=${XDG_STATE_HOME:="$HOME/.local/state"}
 
 export THEOSHELL_TRASH_DIR="$XDG_DATA_HOME/theoshell/trash"
 export ZSH_PLUGIN_DIR="$XDG_DATA_HOME/theoshell/zsh-plugins"
@@ -24,7 +24,7 @@ export ZSH_PLUGIN_DIR="$XDG_DATA_HOME/theoshell/zsh-plugins"
 export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude ".git"'
 export FZF_DEFAULT_OPTS='--layout=reverse --cycle --height=50% --margin=5% --border=double'
 
-if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
-    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+if ! [[ "$PATH" =~ "$HOME/.local/bin:" ]]; then
+    PATH="$HOME/.local/bin:$PATH"
 fi
 export PATH
