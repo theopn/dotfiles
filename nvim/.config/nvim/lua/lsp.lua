@@ -14,43 +14,39 @@
 ---
 --- LSP configuration using the built-in LSP framework
 
--- Add the server configurations at the $XDG_CONFIG_HOME/nvim/lsp/ directory
--- and name of the file name here
+-- Names of the server configs in nvim-lspconfig's lsp/ directory
+-- See: https://github.com/neovim/nvim-lspconfig/tree/master/lsp
 local servers = {
   "bashls",
   "clangd",
-  "luals",
+  "lua_ls",
+  "nixd",
   "pylsp",
   "texlab",
 }
 
--- Neovim will call config() for the merged tables in `nvim/lsp/<name>.lua` as well as explicit calls
-vim.lsp.config("*", {
-  root_markers = { ".git" },
+
+-- settings for the diagnostic framework
+vim.diagnostic.config({
+  virtual_text = false,
+  virtual_lines = { current_line = true },
+  float = {
+    border = "rounded",
+  },
+  underline = true,
+  update_in_insert = false,
 })
 
 
 -- Configuring keymaps and autocmd for LSP buffers
 local lspgroup = vim.api.nvim_create_augroup("TheovimLspAttach", { clear = true, })
 local lspattach = function(event)
-  -- Create a shortcut for checkhealth
-  vim.api.nvim_create_user_command("LspInfo", ":checkhealth vim.lsp", { nargs = 0 })
-
   -- Helper function for creating LSP keybindings
   local map = function(keys, func, desc)
     vim.keymap.set("n", keys, func, { buffer = event.buf, desc = "[LSP] " .. desc })
   end
 
-  -- settings and mapping sfor the diagnostic framework
-  vim.diagnostic.config({
-    virtual_text = true,
-    virtual_lines = { current_line = true },
-    float = {
-      border = "rounded",
-    },
-    underline = true,
-    update_in_insert = false,
-  })
+  -- mapping for the diagnostic framework
   map("<leader>q", vim.diagnostic.setloclist, "Open diagnostic [Q]uickfix list")
 
   -- settings for the LSP framework
@@ -97,22 +93,6 @@ local lspattach = function(event)
       end
     })
   end
-
-  -- Integration with the built-in completion
-  if client and client:supports_method("textDocument/completion") then
-    vim.lsp.completion.enable(true, client.id, event.buf, {
-      --autotrigger = true,  --> enables keyword trigger
-      convert = function(item)
-        if vim.lsp.protocol.CompletionItemKind[item.kind] ~= nil then
-          return { kind_hlgroup = "BlinkCmpKind" .. vim.lsp.protocol.CompletionItemKind[item.kind] }
-        end
-        return {}
-      end,
-    })
-  end
-  -- Not sure why this is necessary as I can use <C-x><C-o> (or 'complete' in >0.12), but the documentation
-  -- for the lsp.completion.get() recommends it so... why not
-  vim.keymap.set("i", "<C-space>", function() vim.lsp.completion.get() end, { desc = "Trigger auto-completion" })
 end
 
 vim.api.nvim_create_autocmd("LspAttach", {
