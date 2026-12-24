@@ -15,6 +15,7 @@ set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 
 set("n", "n", "nzz")
 set("n", "N", "Nzz")
+-- Created a bug where a really long line that took up the entire window (with wrap on) would stop you from scrolling
 --set("n", "<C-u>", "<C-u>zz")
 --set("n", "<C-d>", "<C-d>zz")
 
@@ -24,6 +25,7 @@ set("i", "<C-s>", "<C-g>u<ESC>[s1z=`]a<C-g>u", { desc = "Fix nearest [S]pelling 
 -- Intended to use as a replacement of Vimwiki's enter key feature ([[filename]])
 set("n", "<C-n><C-n>", "':e ' . expand('%:h') . '/<C-r><C-f>.md'", {
   expr = true,
+  silent = false,  --> because I want to see the command line
   desc = "Prompt to edit the token under the cursor as a markdown file (:e thing-under-your-cursor.md)"
 })
 
