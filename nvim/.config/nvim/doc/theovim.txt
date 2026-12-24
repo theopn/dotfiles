@@ -23,15 +23,13 @@ Welcome back Theo, what did you forget this time?
 - If you see a hyperlink, use |gx| to open it in your default browser
   - Try this out with Vim Cheat Sheet website:
     https://vim.rtorr.com/
-- If you forgot a keymap,
-  use `<leader>?` to toggle |which-key.nvim-which-key-hydra-mode|
 
 ==============================================================================
 Housekeeping                                            *theovim-housekeeping*
 
 - |:checkhealth| to see if you are missing any runtime files
 - |:messages| to check previous error messages and notifications
-- Run `:lua vim.pack.update()` to update plugins
+- Run `:packupdate` to update plugins
 - Run `:MasonUpdate` to update LSP servers
 
 See also:
@@ -310,21 +308,11 @@ plugins                                                      *theovim-plugins*
 Since 0.12, I manage my plugins using |vim.pack|.
 All plugin specs are located in `$VIMRUNTIME/plugin/` directory.
 
-- `:lua vim.pack.update()`: updates all plugins.
+- `:packupdate`: updates all plugins.
   Keep in mind that I utilize |vim.pack-lockfile|, so make sure to commit the
   updated lockfile to the Dotfiles repository.
 - `:= vim.pack.get()`: lists all plugins and their status.
-- Following commands finds all inactive plugins and remove them >
-  vim.iter(vim.pack.get()):filter(function(x) return not x.active end):map(function(x) return x.spec.name end):totable()
-<
-  Keep in mind that it will attempt to remove ones that are not lazy loaded.
-- If you want to interactively delete stale plugins, use >
-  lua vim.pack.update(nil, { offline = true })
-<
-  Then navigate to the inactive plugin that you wish to delete, and invoke >
-  lua vim.lsp.buf.code_action()
-<
-  (or |gra| keymap) to get an option to delete the plugin.
+- `:packdel ++all`: removes all stale plugins
 
 ==============================================================================
 ftplugins                                                  *theovim-ftplugins*
@@ -707,13 +695,10 @@ Neovim configures LSP servers with configuration tables from:
 2. Merged tables returned from `lsp/<name>.lua`
 For more information, see |lsp-config|.
 
-After you installed the language server, create a new config file.
-Besides the example comments in `lua/theovim/lsp.lua`, all my config files are
-located in `lsp/`.
-Good references can be found in nvim-lspconfig repository:
-https://github.com/neovim/nvim-lspconfig/tree/master/lua/lspconfig/configs
-
-In `lua/theovim/lsp.lua`, add the name of the config file you created to the
+|lspconfig| plugin provides config.
+Not recommended, but if you want to override,
+create an entry in `lsp/servername.lua`.
+Then `lua/theovim/lsp.lua`, add the name of the config file you created to the
 `servers` table to be passed to |vim.lsp.enable()|
 The config file could be named to anything as long as you match the name in
 this table.
@@ -893,9 +878,6 @@ char            action
 <leader>ss      [S]earch [S]earch (|fzf-lua-opts-builtin|)
 
 <leader>d-      Selects a parent directory and launch
-                |fzf-lua-opts-files| with the selected directory.
-
-<leader>di      Enters a directory and launch
                 |fzf-lua-opts-files| with the selected directory.
 
 <leader>gc      [G]it [C]ommits.
