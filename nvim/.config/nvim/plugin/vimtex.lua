@@ -1,6 +1,5 @@
 -- Settings come before vimtex loads
-vim.g.vimtex_view_method = "skim"     --> macOS
--- vim.g.vimtex_view_method = "zathura" --> Linux
+vim.g.vimtex_view_method = vim.fn.has("mac") == 1 and "skim" or "zathura"
 
 -- Add -shell-escape when external tools are needed
 -- (e.g. minted, which requires pygmentize)
