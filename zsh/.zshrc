@@ -60,13 +60,13 @@ tarmake() { tar -czvf ${1}.tar.gz $1 }
 tarunmake() { tar -zxvf $1 }
 
 
-##### Fallback prompt in TTY #####
+##### Very simple prompt with Vim indicator #####
 # it always resets to insert mode
 typeset -g _vi_mode=I
 function zle-keymap-select zle-line-init {
   case $KEYMAP in
-    vicmd) _vi_mode=N ;;
-    *)     _vi_mode=I ;;
+    vicmd) _vi_mode="N" ;;
+    *)     _vi_mode="I" ;;
   esac
   zle reset-prompt
 }
@@ -74,7 +74,8 @@ zle -N zle-keymap-select
 zle -N zle-line-init
 
 setopt prompt_subst
-PROMPT='${_vi_mode} | %(5~|%-1~/.../%3~|%4~) %# '
+# %(5~|%-1~/…/%3~|%4~) - IF path_len > 5 THEN print 1st element; print /.../; print last 3 elem; ELSE print 4 elem;
+PROMPT='${_vi_mode}| %F{cyan}%K{black}%(5~|%-1~/.../%3~|%4~)%f%k %# '
 
 ##### External Tools #####
 if (( $+commands[fd] )); then
@@ -88,9 +89,5 @@ fi
 
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh --cmd c)"
-fi
-
-if (( $+commands[starship] )) && [[ "$TERM" != "dumb" && "$TERM" != "linux" ]]; then
-  eval "$(starship init zsh)"
 fi
 
