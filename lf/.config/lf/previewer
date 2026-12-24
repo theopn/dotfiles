@@ -4,8 +4,9 @@
 # https://github.com/xlucn/dotfiles/tree/master/lf
 
 draw() {
-  if [ "$TERM" == "xterm-kitty" ]; then
+  if [ "$TERM" = "xterm-kitty" ]; then
     kitten icat --stdin no --transfer-mode memory --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
+    # A non-zero exit tells lf not to cache the preview, so the image is redrawn when needed
     exit 1
   fi
 
@@ -29,7 +30,7 @@ x="$4"
 y="$5"
 
 case "$file" in
-  *.tar*)
+  *.tar|*.tar.*|*.tgz|*.tbz|*.tbz2|*.txz)
     tar tf "$file"
     exit
     ;;
