@@ -24,7 +24,8 @@ export ZSH_PLUGIN_DIR="$XDG_DATA_HOME/theoshell/zsh-plugins"
 export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude ".git"'
 export FZF_DEFAULT_OPTS='--layout=reverse --cycle --height=50% --margin=5% --border=double'
 
-if ! [[ "$PATH" =~ "$HOME/.local/bin:" ]]; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
-export PATH
+typeset -U path   # keep only the first occurence
+path=(
+  $HOME/.local/bin
+  $path
+)
