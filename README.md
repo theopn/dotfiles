@@ -12,17 +12,15 @@ The tools in this repository are primarily open-source utilities for development
 > [!IMPORTANT]
 > **Read the code before using them!**
 
-## Installation
+## Installation - macOS
 
 > [!NOTE]
-> Reference [my NixOS configuration repository](https://github.com/theopn/nix-conf) for my Linux setup.
-> Some people would cringe at mixing home-manager and traditional Dotfiles, but I have my argument.
+> Reference [my NixOS configuration repository](https://github.com/theopn/nix-conf) for my Linux setup, which automatically deploys everything in this repository and so much more.
 
 ### Generating SSH Key for GitHub Authentication
 
 ```sh
 # Change the hostname
-# macOS:
 HOSTNAME=<my computer>; sudo scutil --set ComputerName "$HOSTNAME" && sudo scutil --set HostName "$HOSTNAME"
 
 ssh-keygen -t ed25519 -C "Theo's ED25519 key @ $(hostname) for GitHub Auth"
@@ -44,7 +42,7 @@ Host github.com
 HI
 ```
 
-### Cloning & Deploying Dotfiles - macOS
+### Cloning & Deploying Dotfiles
 
 ```sh
 # Install dev tools (including Git)
