@@ -70,7 +70,7 @@ Now is a good time to reopen the terminal.
 
 ```sh
 # Neovim LSP servers
-nvim -c "MasonInstall bash-language-server clangd lua-language-server python-lsp-server texlab"
+nvim -c "MasonInstall bash-language-server shellcheck clangd lua-language-server python-lsp-server texlab"
 
 # Generate and copy public SSH key to my school's remote server
 ssh-keygen -t rsa -b 4096 -C "Theo's RSA Key @ $(hostname) for Purdue CS servers auth"
