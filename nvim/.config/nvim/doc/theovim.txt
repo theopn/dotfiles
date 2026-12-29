@@ -29,7 +29,7 @@ Housekeeping                                            *theovim-housekeeping*
 
 - |:checkhealth| to see if you are missing any runtime files
 - |:messages| to check previous error messages and notifications
-- Run `:packupdate` to update plugins
+- Run `:packupdate ++lockfile` to update plugins based on the lockfile
 - Run `:MasonUpdate` to update LSP servers
 
 See also:
@@ -308,9 +308,8 @@ plugins                                                      *theovim-plugins*
 Since 0.12, I manage my plugins using |vim.pack|.
 All plugin specs are located in `$VIMRUNTIME/plugin/` directory.
 
-- `:packupdate`: updates all plugins.
-  Keep in mind that I utilize |vim.pack-lockfile|, so make sure to commit the
-  updated lockfile to the Dotfiles repository.
+- `:packupdate ++lockfile`: updates all plugins based on |vim.pack-lockfile|
+- |:packupdate|: updates the lockfile itself, confirm with `:write`
 - `:= vim.pack.get()`: lists all plugins and their status.
 - `:packdel ++all`: removes all stale plugins
 
