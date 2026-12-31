@@ -10,7 +10,10 @@ draw() {
     exit 1
   fi
 
-  chafa -f sixel -s "${w}x${h}" --animate off --polite on -t 1 --bg "#232831" "$1"
+  format=symbols
+  # Wezterm supports sixel
+  [ "$TERM_PROGRAM" = "WezTerm" ] && format=sixel
+  chafa -f "$format" -s "${w}x${h}" --animate off --polite on -t 1 --bg "#232831" "$1"
 }
 
 batorcat() {
@@ -39,6 +42,7 @@ case "$file" in
     exit
     ;;
   *.pdf)
+    # I would rather use pdftotext
     pdftotext "$file" -
 
     # Uncomment for thumbnail image preview
@@ -68,5 +72,3 @@ esac
 
 echo '----- File Type Classification -----'
 file --dereference --brief -- "$file"
-echo '------------------------------------'
-
