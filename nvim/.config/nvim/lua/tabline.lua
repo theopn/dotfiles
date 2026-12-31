@@ -84,7 +84,7 @@ Tabline.build = function()
 
     -- Add a number of windows in the tab, if more than one windows
     if #winids > 1 then
-      s = s .. "[" .. window_icon .. (#winids) .. "]"
+      s = s .. "[" .. window_icon .. " " .. (#winids) .. "]"
     end
 
     -- Make close button clickable ("%nX", %999X closes the current tab)
